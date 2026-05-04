@@ -1,0 +1,2803 @@
+﻿<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>La Mia Collezione di Vinili</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* ====== TEMA ====== */
+  :root {
+    --bg: #f5f3ee;            /* sfondo carta avorio chiaro */
+    --bg-2: #ffffff;          /* card / pannelli bianchi */
+    --bg-3: #ebe8e0;          /* hover / sfondi secondari */
+    --ink: #1a1a1a;           /* testo principale nero */
+    --ink-soft: #555555;      /* testo secondario grigio scuro */
+    --ink-mute: #888888;      /* testo terziario grigio medio */
+    --accent: #c0392b;        /* rosso per prezzi/elementi attivi */
+    --accent-2: #2c5282;      /* blu petrolio per link/tab attivi */
+    --accent-3: #2d6e58;      /* verde bottiglia per conferme */
+    --line: rgba(0, 0, 0, 0.10);
+    --line-strong: rgba(0, 0, 0, 0.25);
+    --shadow: 0 4px 12px rgba(0,0,0,0.08), 0 1px 3px rgba(0,0,0,0.06);
+    --shadow-strong: 0 8px 24px rgba(0,0,0,0.12), 0 2px 6px rgba(0,0,0,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 17px;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body {
+    background: var(--bg);
+  }
+
+  /* ====== HEADER ====== */
+  header {
+    padding: 18px 32px 14px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+  h1 {
+    font-family: 'Inter', 'Univers', system-ui, sans-serif;
+    font-size: clamp(22px, 2.6vw, 28px);
+    line-height: 1;
+    color: var(--ink);
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  h1 .name {
+    font-weight: 900;
+    letter-spacing: -0.01em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+  h1 .suffix {
+    font-weight: 400;
+    font-size: 0.6em;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .subtitle {
+    font-style: italic;
+    color: var(--ink-soft);
+    font-size: 16px;
+  }
+  .top-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .btn {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+    padding: 10px 18px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-radius: 2px;
+  }
+  .btn:hover { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+  .btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+  .btn.primary:hover { background: #962c1f; border-color: #962c1f; color: #ffffff; }
+  .btn.danger        { border-color: var(--accent); color: var(--accent); }
+  .btn.danger:hover  { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+  /* ====== UPLOADER ====== */
+  .uploader {
+    margin: 80px auto;
+    max-width: 640px;
+    padding: 64px 48px;
+    border: 2px dashed var(--line-strong);
+    border-radius: 4px;
+    text-align: center;
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+  .uploader.drag { border-color: var(--accent-2); background: rgba(44,82,130,0.05); }
+  .uploader h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 0.06em;
+    color: var(--accent-2);
+    margin-bottom: 12px;
+  }
+  .uploader p {
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+  .uploader .hint {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-mute);
+    margin-top: 16px;
+  }
+  input[type="file"] { display: none; }
+
+  /* ====== STATS BAR ====== */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-2);
+  }
+  .stat {
+    padding: 14px 22px;
+    border-right: 1px solid var(--line);
+  }
+  .stat:last-child { border-right: none; }
+  .stat .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--accent-2);
+    line-height: 1;
+  }
+  .stat .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-mute);
+    margin-top: 5px;
+  }
+  /* Stat private (spesa) — nascoste di default */
+  .stat.private { display: none; }
+  body.show-private .stat.private { display: block; }
+  .stat.private .num { color: var(--accent); }
+
+  /* Prezzi nelle card — nascosti di default, visibili solo dopo sblocco con password */
+  .card-price { visibility: hidden; }
+  .list-price { visibility: hidden; }
+  body.show-private .card-price { visibility: visible; }
+  body.show-private .list-price { visibility: visible; }
+
+  /* Pulsante occhio nella header */
+  .privacy-toggle {
+    background: transparent;
+    border: 1px solid var(--line-strong);
+    color: var(--ink-soft);
+    width: 36px;
+    height: 36px;
+    border-radius: 4px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    line-height: 1;
+  }
+  .privacy-toggle:hover { background: var(--bg-3); color: var(--ink); }
+  body.show-private .privacy-toggle { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  /* ====== FILTRI ====== */
+  .filters-bar {
+    padding: 12px 32px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(10px);
+    background: rgba(245, 243, 238, 0.95);
+  }
+  .search-box {
+    flex: 1;
+    min-width: 240px;
+    max-width: 400px;
+    position: relative;
+  }
+  .search-box input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--line-strong);
+    color: var(--ink);
+    padding: 10px 0;
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-box input::placeholder {
+    color: var(--ink-mute);
+    font-style: italic;
+  }
+  .search-box input:focus { border-bottom-color: var(--accent-2); }
+  .search-icon {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .filter-group {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .filter-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-mute);
+  }
+  select {
+    background: var(--bg-2);
+    color: var(--ink);
+    border: 1px solid var(--line-strong);
+    padding: 8px 12px;
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    border-radius: 2px;
+    cursor: pointer;
+    outline: none;
+  }
+  select:focus { border-color: var(--accent-2); }
+
+  /* ====== TABS GENERI ====== */
+  .genre-tabs {
+    padding: 10px 32px;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--line);
+    scrollbar-width: thin;
+    background: var(--bg);
+  }
+  .genre-tab {
+    background: transparent;
+    color: var(--ink-soft);
+    border: 1px solid transparent;
+    padding: 8px 16px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .genre-tab .count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    background: var(--bg-3);
+    color: var(--ink-soft);
+    padding: 2px 7px;
+    border-radius: 10px;
+  }
+  .genre-tab:hover {
+    color: var(--ink);
+    background: var(--bg-3);
+  }
+  .genre-tab.active {
+    background: var(--ink);
+    color: #ffffff;
+    border-color: var(--ink);
+  }
+  .genre-tab.active .count {
+    background: var(--accent);
+    color: #ffffff;
+  }
+
+  /* ====== GRIGLIA SCAFFALE ====== */
+  .shelf {
+    padding: 20px 32px 80px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 18px 14px;
+  }
+  .shelf.density-dense {
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 14px 10px;
+    padding: 16px 24px 80px;
+  }
+  .shelf.density-dense .card-artist { font-size: 12px; }
+  .shelf.density-dense .card-title { font-size: 11px; }
+  .shelf.density-dense .card-meta { font-size: 10px; }
+  .shelf.density-dense .card-price { font-size: 11px; }
+  .shelf.density-dense .card-info { margin-top: 6px; }
+
+  .shelf.density-comfy {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 28px 22px;
+  }
+  .shelf.density-comfy .card-artist { font-size: 17px; }
+  .shelf.density-comfy .card-title { font-size: 15px; -webkit-line-clamp: 2; }
+  .shelf.density-comfy .card-meta { font-size: 13px; }
+  .shelf.density-comfy .card-price { font-size: 15px; }
+  .shelf.density-comfy .card-info { margin-top: 14px; }
+
+  /* ====== VISTA LISTA ====== */
+  .shelf.view-list {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 0 32px 80px;
+  }
+  .shelf.view-list .vinyl-card {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) 100px 80px 90px 70px;
+    gap: 16px;
+    align-items: center;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--line);
+    transition: background 0.15s ease;
+  }
+  .shelf.view-list .vinyl-card:hover {
+    transform: none;
+    background: var(--bg-3);
+  }
+  .shelf.view-list .cover-wrap {
+    width: 56px;
+    height: 56px;
+    aspect-ratio: 1;
+    box-shadow: none;
+    border-radius: 2px;
+  }
+  .shelf.view-list .cover-placeholder {
+    padding: 2px;
+  }
+  .shelf.view-list .cover-placeholder .ph-artist,
+  .shelf.view-list .cover-placeholder .ph-title,
+  .shelf.view-list .cover-placeholder .ph-loading {
+    display: none;
+  }
+  .shelf.view-list .cover-placeholder::before {
+    content: "♪";
+    font-size: 20px;
+    color: var(--ink-mute);
+  }
+  .shelf.view-list .list-title-block {
+    min-width: 0;
+    overflow: hidden;
+  }
+  .shelf.view-list .list-title-block .card-artist {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    line-height: 1.15;
+    margin: 0 0 2px 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: block;
+  }
+  .shelf.view-list .list-title-block .card-title {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.2;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: block;
+  }
+  .shelf.view-list .list-cell {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--ink-soft);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .shelf.view-list .list-format {
+    text-align: center;
+    font-style: italic;
+    color: var(--ink-mute);
+    font-size: 12px;
+  }
+  .shelf.view-list .list-bpm {
+    text-align: right;
+    color: var(--accent-2);
+    font-weight: 600;
+  }
+  .shelf.view-list .list-price {
+    text-align: right;
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .shelf.view-list .list-year {
+    text-align: right;
+    color: var(--ink-soft);
+  }
+  /* header riga in vista lista — STESSE colonne del grid */
+  .list-header {
+    display: none;
+    grid-template-columns: 56px minmax(0, 1fr) 100px 80px 90px 70px;
+    gap: 16px;
+    padding: 10px 12px;
+    margin: 16px 32px 0;
+    border-bottom: 2px solid var(--ink);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-mute);
+    position: sticky;
+    top: 56px;
+    background: var(--bg);
+    z-index: 40;
+  }
+  .list-header.show { display: grid; }
+  .list-header .h-format { text-align: center; }
+  .list-header .h-bpm,
+  .list-header .h-price,
+  .list-header .h-year { text-align: right; }
+
+  .vinyl-card {
+    cursor: pointer;
+    transition: transform 0.25s ease;
+    position: relative;
+  }
+  .vinyl-card:hover { transform: translateY(-4px); }
+
+  .cover-wrap {
+    position: relative;
+    aspect-ratio: 1;
+    background: var(--bg-3);
+    overflow: hidden;
+    border-radius: 2px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+  }
+
+  .cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: relative;
+    z-index: 1;
+    background: var(--bg-3);
+  }
+  .cover-placeholder {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: var(--bg-3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    text-align: center;
+    color: var(--ink-soft);
+  }
+  .cover-placeholder .ph-artist {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+  .cover-placeholder .ph-title {
+    font-family: 'Fraunces', serif;
+    font-size: 10px;
+    font-style: italic;
+    color: var(--ink-soft);
+    line-height: 1.1;
+  }
+  .cover-placeholder .ph-loading {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8px;
+    color: var(--ink-mute);
+    margin-top: 6px;
+  }
+
+  .card-info {
+    margin-top: 10px;
+    padding: 0 2px;
+  }
+  .card-artist {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    line-height: 1.15;
+    margin-bottom: 3px;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+  }
+  .card-title {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.25;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    margin-bottom: 5px;
+  }
+  .card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-mute);
+  }
+  .card-price {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .card-format {
+    background: var(--bg-3);
+    color: var(--ink-soft);
+    padding: 1px 6px;
+    border-radius: 2px;
+    font-size: 10px;
+  }
+  /* In vista griglia nascondo BPM e anno (compaiono solo in vista lista) */
+  .shelf:not(.view-list) .card-bpm,
+  .shelf:not(.view-list) .card-year { display: none; }
+
+  /* ====== EMPTY/LOADING ====== */
+  .empty {
+    padding: 80px 48px;
+    text-align: center;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+
+  /* ====== MODALE DETTAGLIO ====== */
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(10,8,6,0.85);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+  }
+  .modal-bg.show { display: flex; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .modal {
+    background: var(--bg-2);
+    color: var(--ink);
+    max-width: 900px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 4px;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.4);
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 0;
+  }
+  @media (max-width: 720px) {
+    .modal { grid-template-columns: 1fr; }
+  }
+  .modal-cover {
+    background: var(--bg-3);
+    aspect-ratio: 1;
+    overflow: hidden;
+    position: relative;
+  }
+  .modal-cover img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Pulsante upload copertina (grande, visibile dentro il placeholder) */
+  .cover-upload-btn-big {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent-2);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    z-index: 5;
+  }
+  .cover-upload-btn-big:hover { background: #1e3a5f; }
+
+  /* Pulsante "sostituisci" piccolo, in angolo sopra la cover */
+  .cover-upload-btn {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: rgba(0,0,0,0.6);
+    color: #fff;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    z-index: 5;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .modal-cover:hover .cover-upload-btn { opacity: 1; }
+  .cover-upload-btn:hover { background: rgba(0,0,0,0.85); }
+  .modal-body { padding: 32px 36px; }
+  .modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink);
+    box-shadow: var(--shadow);
+  }
+  .modal-close:hover { background: var(--ink); color: #ffffff; }
+  .modal-genre {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .modal-artist {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 0.03em;
+    line-height: 1;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+  .modal-title {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--ink-soft);
+    margin-bottom: 24px;
+    line-height: 1.2;
+  }
+  .modal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 24px;
+    border-top: 1px solid rgba(0,0,0,0.1);
+    padding-top: 20px;
+  }
+  .modal-field { }
+  .modal-field .k {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-mute);
+    margin-bottom: 4px;
+  }
+  .modal-field .v {
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    color: var(--ink);
+  }
+  .modal-field .v.price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--accent);
+    letter-spacing: 0.03em;
+  }
+  .modal-notes {
+    grid-column: 1 / -1;
+    background: rgba(0,0,0,0.04);
+    padding: 12px 16px;
+    border-radius: 2px;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+  .modal-link {
+    display: inline-block;
+    margin-top: 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    text-decoration: none;
+    border: none;
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 2px;
+    background: none;
+    cursor: pointer;
+  }
+  .modal-link:hover { color: var(--ink); border-color: var(--ink); }
+
+  /* ====== IMPOSTAZIONI MODALE ====== */
+  .settings-modal { max-width: 540px; padding: 36px; display: block; }
+  .settings-modal h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+  }
+  .settings-modal p { font-size: 14px; line-height: 1.5; margin-bottom: 16px; color: var(--ink-soft); }
+  .settings-modal label {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+    color: var(--ink-soft);
+  }
+  .settings-modal input[type="text"] {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid rgba(0,0,0,0.2);
+    border-radius: 2px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    margin-bottom: 16px;
+  }
+  .settings-modal .actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .settings-modal .btn {
+    color: var(--ink);
+    border-color: var(--line-strong);
+  }
+  .settings-modal .btn:hover { background: var(--ink); color: #ffffff; }
+  .settings-modal .btn.primary {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+  .settings-modal .btn.primary:hover { background: #962c1f; border-color: #962c1f; color: #ffffff; }
+  .settings-modal small {
+    display: block;
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 16px;
+    line-height: 1.5;
+  }
+  .settings-modal a { color: var(--accent-2); }
+
+  /* ====== STATUS RATE LIMIT ====== */
+  .status-bar {
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    padding: 10px 16px;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-soft);
+    z-index: 90;
+    display: none;
+    align-items: center;
+    gap: 10px;
+  }
+  .status-bar.show { display: flex; }
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-2);
+    animation: pulse 1.5s ease infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  /* ============================================================
+     MOBILE — iPhone e schermi stretti
+     ============================================================ */
+  @media (max-width: 600px) {
+    html, body { font-size: 16px; }
+
+    /* Header impacchettato */
+    header {
+      padding: 14px 14px 10px;
+      gap: 10px;
+    }
+    h1 {
+      font-size: 18px;
+      gap: 8px;
+    }
+    h1 .suffix { font-size: 0.55em; letter-spacing: 0.12em; }
+    .subtitle { font-size: 12px; }
+    .top-actions { gap: 6px; flex-wrap: wrap; }
+    .top-actions .btn { padding: 7px 10px; font-size: 11px; }
+    .privacy-toggle { width: 32px; height: 32px; font-size: 14px; }
+
+    /* Statistiche compatte: 2 colonne */
+    .stats {
+      grid-template-columns: 1fr 1fr;
+    }
+    .stat {
+      padding: 10px 14px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .stat .num { font-size: 20px; }
+    .stat .label { font-size: 9px; }
+
+    /* Filtri impilati */
+    .filters-bar {
+      padding: 10px 14px;
+      gap: 10px;
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .search-box { max-width: none; }
+    .filter-group { width: 100%; justify-content: space-between; }
+    select { flex: 1; min-width: 0; }
+
+    /* Tab generi compatti */
+    .genre-tabs {
+      padding: 8px 14px;
+      gap: 6px;
+    }
+    .genre-tab { padding: 6px 10px; font-size: 12px; }
+    .genre-tab .count { font-size: 9px; padding: 1px 5px; }
+
+    /* Vista griglia: card più piccole */
+    .shelf {
+      padding: 14px 14px 80px;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 14px 10px;
+    }
+    .shelf.density-dense {
+      grid-template-columns: repeat(2, 1fr);
+      padding: 10px 14px 80px;
+    }
+    .shelf.density-comfy {
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    }
+
+    /* VISTA LISTA mobile: layout completamente diverso */
+    .shelf.view-list {
+      padding: 0 12px 80px;
+    }
+    .shelf.view-list .vinyl-card {
+      grid-template-columns: 48px minmax(0, 1fr) auto;
+      grid-template-rows: auto auto;
+      gap: 4px 12px;
+      padding: 10px 8px;
+    }
+    .shelf.view-list .cover-wrap {
+      grid-row: 1 / 3;
+      width: 48px;
+      height: 48px;
+      align-self: center;
+    }
+    .shelf.view-list .list-title-block {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .shelf.view-list .list-title-block .card-artist { font-size: 14px; }
+    .shelf.view-list .list-title-block .card-title { font-size: 12px; }
+    /* Sotto al titolo: i 3 metadati su un'unica riga separati da · senza sovrapporsi.
+       Soluzione: ognuno sta sulla propria colonna grid implicita (riga 2),
+       layout orizzontale via grid-auto-flow column. */
+    .shelf.view-list .list-format,
+    .shelf.view-list .list-bpm,
+    .shelf.view-list .list-year {
+      grid-column: 2 / 3;
+      grid-row: 2;
+      font-size: 11px;
+      color: var(--ink-mute);
+      text-align: left;
+      display: none; /* nascondo le celle originali, render via ::before sul titolo non funziona; vedi sotto */
+    }
+    /* Riga metadati ricostruita come unica stringa via attributo data sul title-block */
+    .shelf.view-list .list-title-block::after {
+      content: attr(data-meta);
+      display: block;
+      font-size: 11px;
+      color: var(--ink-mute);
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+    /* Prezzo a destra su entrambe le righe */
+    .shelf.view-list .list-price {
+      grid-column: 3;
+      grid-row: 1 / 3;
+      align-self: center;
+      font-size: 13px;
+      text-align: right;
+    }
+    /* Header lista nascosto su mobile (info riassunte sotto il titolo) */
+    .list-header { display: none !important; }
+
+    /* Modale a tutto schermo */
+    .modal-bg { padding: 0; }
+    .modal {
+      max-height: 100vh;
+      max-width: 100vw;
+      width: 100vw;
+      border-radius: 0;
+      grid-template-columns: 1fr;
+    }
+    .modal-close {
+      position: fixed;
+      top: max(16px, env(safe-area-inset-top, 16px));
+      right: 16px;
+      z-index: 200;
+    }
+    .modal-cover { aspect-ratio: 1.4; }
+    .modal-body { padding: 20px 18px max(40px, env(safe-area-inset-bottom, 40px)); }
+    .modal-artist { font-size: 26px; }
+    .modal-title { font-size: 17px; }
+    .modal-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 16px;
+    }
+    .cover-upload-btn-big { font-size: 13px; padding: 9px 14px; }
+
+    /* Toast posizionato meglio su mobile */
+    #toast { bottom: 14px; max-width: 92vw; font-size: 13px; }
+  }
+
+  /* iPhone molto stretto (<= 380px) */
+  @media (max-width: 380px) {
+    .shelf {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .stat .num { font-size: 18px; }
+    .top-actions .btn { font-size: 10px; padding: 6px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header id="topHeader" style="display:none;">
+  <div class="brand">
+    <h1><span class="name">Armando Pontecorvo</span> <span class="suffix">Records Collection</span></h1>
+    <div class="subtitle" id="subtitleText">collezione personale</div>
+  </div>
+  <div class="top-actions">
+    <button class="privacy-toggle" id="btnPrivacy" title="Mostra/nascondi spesa">€</button>
+    <button class="btn" id="btnSettings">Impostazioni Discogs</button>
+  </div>
+</header>
+
+<!-- UPLOADER iniziale -->
+<div id="initialUploader">
+  <header style="display:flex;">
+    <div class="brand">
+      <h1><span class="name">Armando Pontecorvo</span> <span class="suffix">Records Collection</span></h1>
+      <div class="subtitle">collezione personale</div>
+    </div>
+  </header>
+  <div class="uploader" id="dropZone">
+    <h2>Carica il tuo export Discogs</h2>
+    <p>Trascina qui il file CSV oppure clicca per selezionarlo</p>
+    <p>Quando aggiungi nuovi dischi, esporta di nuovo da Discogs e ricaricalo: tutto si aggiorna.</p>
+    <div class="hint">Atteso: pontecom-collection-YYYYMMDD-HHMM.csv</div>
+  </div>
+  <input type="file" id="fileInput" accept=".csv">
+</div>
+
+<!-- VISTA COLLEZIONE -->
+<div id="collectionView" style="display:none;">
+  <div class="stats" id="statsBar"></div>
+  <div style="padding:10px 14px;display:flex;gap:8px;flex-wrap:wrap;">
+    <button class="btn" id="btnReupload2" style="background:#d32f2f;color:#fff;border:0;padding:10px 16px;border-radius:6px;font-weight:600;">📁 Carica/Aggiorna CSV</button>
+  </div>
+
+  <div class="filters-bar">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Cerca artista, titolo, etichetta, fonte, note...">
+      <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </div>
+    <div class="filter-group">
+      <span class="filter-label">Formato</span>
+      <select id="formatFilter"><option value="">Tutti</option></select>
+    </div>
+    <div class="filter-group">
+      <span class="filter-label">Fonte</span>
+      <select id="sourceFilter"><option value="">Tutte</option></select>
+    </div>
+    <div class="filter-group">
+      <span class="filter-label">BPM</span>
+      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:14px;">
+        <input type="checkbox" id="bpmOnlyFilter" style="cursor:pointer;">
+        Solo con BPM
+      </label>
+    </div>
+    <div class="filter-group">
+      <span class="filter-label">Vista</span>
+      <select id="densitySelect">
+        <option value="normal">Griglia normale</option>
+        <option value="dense">Griglia densa</option>
+        <option value="comfy">Griglia grande</option>
+        <option value="list">Lista</option>
+      </select>
+    </div>
+    <div class="filter-group">
+      <span class="filter-label">Ordina</span>
+      <select id="sortBy">
+        <option value="date_added_desc">Aggiunta — più recenti</option>
+        <option value="date_added_asc">Aggiunta — meno recenti</option>
+        <option value="artist_asc">Artista A→Z</option>
+        <option value="price_desc">Prezzo ↓</option>
+        <option value="price_asc">Prezzo ↑</option>
+        <option value="released_desc">Anno uscita ↓</option>
+        <option value="released_asc">Anno uscita ↑</option>
+        <option value="bpm_asc">BPM ↑</option>
+        <option value="bpm_desc">BPM ↓</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="genre-tabs" id="genreTabs"></div>
+  <div class="list-header" id="listHeader">
+    <div></div>
+    <div>Artista / Titolo</div>
+    <div class="h-format">Formato</div>
+    <div class="h-bpm">BPM</div>
+    <div class="h-price">Prezzo</div>
+    <div class="h-year">Anno</div>
+  </div>
+  <div class="shelf" id="shelf"></div>
+</div>
+
+<!-- MODALE DETTAGLIO -->
+<div class="modal-bg" id="detailModal">
+  <div class="modal" style="position:relative;">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div class="modal-cover" id="modalCover"></div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- MODALE IMPOSTAZIONI -->
+<div class="modal-bg" id="settingsModal">
+  <div class="modal settings-modal" style="position:relative;">
+    <button class="modal-close" onclick="closeSettings()">×</button>
+    <h2>Discogs API</h2>
+    <p>Per scaricare le copertine serve un token Discogs (gratuito). Va inserito una sola volta — viene salvato nel browser.</p>
+    <label>Personal Access Token</label>
+    <input type="text" id="tokenInput" placeholder="incolla qui il token">
+    <div class="actions">
+      <button class="btn primary" onclick="saveToken()">Salva</button>
+      <button class="btn" onclick="clearToken()">Rimuovi</button>
+    </div>
+    <small>
+      Per ottenerlo: vai su <a href="https://www.discogs.com/settings/developers" target="_blank">discogs.com/settings/developers</a>,
+      scrolla a "Generate new token" e clicca. Copia la stringa generata e incollala qui.
+      Il token resta solo sul tuo browser, nessun dato viene inviato altrove.
+    </small>
+
+    <hr style="margin: 28px 0; border: none; border-top: 1px solid rgba(0,0,0,0.1);">
+
+    <h2 style="font-size: 22px;">Cache copertine e BPM</h2>
+    <p>Le copertine e i BPM già scaricati sono memorizzati in questo browser. Se cambi browser, esporta la cache da qui e re-importala nell'altro browser per non riscaricare tutto.</p>
+    <div id="cacheStats" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--ink-soft); margin-bottom: 16px;"></div>
+    <div class="actions">
+      <button class="btn primary" onclick="exportCache()">Esporta cache (.json)</button>
+      <button class="btn" onclick="document.getElementById('importCacheInput').click()">Importa cache</button>
+      <input type="file" id="importCacheInput" accept=".json" style="display:none;" onchange="importCache(event)">
+    </div>
+    <small id="cacheMsg" style="margin-top: 12px; min-height: 20px;"></small>
+
+    <hr style="margin: 28px 0; border: none; border-top: 1px solid rgba(0,0,0,0.1);">
+
+    <h2 style="font-size: 22px;">Database collezione</h2>
+    <p>I metadati dei dischi (artista, titolo, note, ecc.) sono salvati in questo browser. Reimportare un CSV aggiorna i campi dei dischi esistenti e aggiunge quelli nuovi. Svuota il DB per ripartire da zero al prossimo import.</p>
+    <div class="actions">
+      <button class="btn danger" onclick="clearRecordsConfirm()">Svuota DB collezione</button>
+    </div>
+    <small id="clearRecordsMsg" style="margin-top: 12px; min-height: 20px;"></small>
+
+    <hr style="margin: 28px 0; border: none; border-top: 1px solid rgba(0,0,0,0.1);">
+
+    <h2 style="font-size: 22px;">Cover Update</h2>
+    <p>Riprova a scaricare le copertine mancanti (placeholder ancora visibili o release mai trovati su Discogs). Richiede il token impostato sopra.</p>
+    <div class="actions">
+      <button class="btn primary" onclick="retryMissingCovers()">Riprova copertine mancanti</button>
+    </div>
+    <small id="retryMsg" style="margin-top: 12px; min-height: 20px;"></small>
+
+    <hr style="margin: 28px 0; border: none; border-top: 1px solid rgba(0,0,0,0.1);">
+    <p style="font-size: 13px;">
+      <strong>Sui BPM:</strong> Discogs non ha un campo BPM strutturato. Vengono estratti automaticamente
+      dalle note del release e dai titoli delle tracce quando l'utente che ha caricato il release li ha
+      annotati. Realisticamente solo una parte dei tuoi dischi avrà BPM disponibili.
+    </p>
+  </div>
+</div>
+
+<div class="status-bar" id="statusBar">
+  <div class="status-dot"></div>
+  <span id="statusText">Carico copertine...</span>
+</div>
+
+<script>
+/* ============================================================
+   PARSING CSV (gestisce virgolette e virgole nei campi)
+   ============================================================ */
+function parseCSV(text) {
+  const rows = [];
+  let cur = [], field = '', inQ = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (inQ) {
+      if (c === '"') {
+        if (text[i+1] === '"') { field += '"'; i++; }
+        else inQ = false;
+      } else field += c;
+    } else {
+      if (c === '"') inQ = true;
+      else if (c === ',') { cur.push(field); field = ''; }
+      else if (c === '\n' || c === '\r') {
+        if (field !== '' || cur.length) { cur.push(field); rows.push(cur); cur = []; field = ''; }
+        if (c === '\r' && text[i+1] === '\n') i++;
+      } else field += c;
+    }
+  }
+  if (field !== '' || cur.length) { cur.push(field); rows.push(cur); }
+  if (!rows.length) return [];
+  const headers = rows[0];
+  return rows.slice(1).map(r => {
+    const o = {};
+    headers.forEach((h, i) => o[h] = (r[i] || '').trim());
+    return o;
+  });
+}
+
+/* ============================================================
+   PARSING NOTE: estrae data, negozio, prezzo, commento
+   Esempi reali:
+     "6.04.2020 bandcamp 21€"
+     "23.04.2025 da Ornella 30€"
+     "21.03.018 da Rob 13€"             (anno a 3 cifre = 2018)
+     "03.05.022 da Rob 39 € seconda copia chiusa"
+     "11.12.025 in Store Ornella con Gibin 30€"
+   ============================================================ */
+function parseNote(note) {
+  if (!note || !note.trim()) return { date: null, source: null, price: null, comment: null, raw: '' };
+  const raw = note.trim();
+  let working = raw;
+
+  // Data: cerca DD.MM.YYYY ovunque nella stringa (di solito all'inizio, ma a volte al centro)
+  const dateRe = /(\d{1,2})[.\/](\d{1,2})[.\/](\d{2,4})/;
+  let date = null;
+  const dm = working.match(dateRe);
+  if (dm) {
+    let d = parseInt(dm[1]), m = parseInt(dm[2]), y = parseInt(dm[3]);
+    if (y < 100) y = y < 50 ? 2000 + y : 1900 + y;
+    else if (y < 1000) y = 2000 + (y % 100);
+    if (d >= 1 && d <= 31 && m >= 1 && m <= 12 && y >= 1990 && y <= 2099) {
+      date = { y, m, d, iso: `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}` };
+      working = (working.slice(0, dm.index) + ' ' + working.slice(dm.index + dm[0].length)).trim();
+    }
+  }
+
+  // Prezzo: cerco "NN€", "NN €", "NN euro", "NN eur"
+  // Nota: \b dopo € non funziona (€ non è un word char), quindi separo i due rami
+  const priceRe = /(\d{1,4}(?:[.,]\d{1,2})?)\s*(?:€|\beuro\b|\beur\b)/gi;
+  let priceMatch = null, priceVal = null;
+  let m;
+  while ((m = priceRe.exec(working)) !== null) {
+    const v = parseFloat(m[1].replace(',', '.'));
+    if (v > 0 && v < 1000) { priceMatch = m; priceVal = v; }
+  }
+  if (priceMatch) {
+    working = (working.slice(0, priceMatch.index) + ' ' + working.slice(priceMatch.index + priceMatch[0].length)).trim();
+  }
+  // Normalizzo doppi spazi
+  working = working.replace(/\s+/g, ' ').trim();
+
+  // Negozio + commento
+  let source = null, comment = null;
+  if (working) {
+    let cleaned = working;
+    // Mappa: pattern (in minuscolo) → nome canonico della fonte
+    // I pattern sono ordinati dal più lungo al più corto per evitare match parziali
+    const shopAliases = [
+      // Ornella / Sounds Familiar (stesso negozio)
+      ['sounds familiar store', 'Ornella'],
+      ['sounds familiar', 'Ornella'],
+      ['ornella', 'Ornella'],
+      // Deejay.de (varie grafie)
+      ['deejay.de', 'Deejay.de'],
+      ['dejay.de', 'Deejay.de'],
+      ['deejay de', 'Deejay.de'],
+      ['deejay', 'Deejay.de'],
+      // Rush Hour
+      ['rush hour', 'Rush Hour'],
+      ['rh ', 'Rush Hour'],  // "rh " con spazio per evitare match dentro parole
+      // Gino (Gentiletti / al Butterfly)
+      ['gino gentiletti', 'Gino'],
+      ['gino al butterfly', 'Gino'],
+      ['gino butterfly', 'Gino'],
+      ['gino', 'Gino'],
+      // Sounds of the Universe
+      ['sounds of the universe', 'Sounds Of The Universe'],
+      ['soundsoftheuniverse', 'Sounds Of The Universe'],
+      // Le Disque
+      ['le disque store', 'Le Disque'],
+      ['le disque', 'Le Disque'],
+      // Altri negozi
+      ['bandcamp', 'Bandcamp'],
+      ['juno', 'Juno'],
+      ['rob', 'Rob'],
+      ['decks.de', 'Decks.de'],
+      ['phonica', 'Phonica'],
+      ['hhv', 'HHV'],
+      ['serendeepity', 'Serendeepity'],
+      ['alcazar', 'Alcazar'],
+      ['mother tongue', 'Mother Tongue'],
+      ['gibin', 'Gibin'],
+      ['discogs', 'Discogs'],
+      ['rough trade', 'Rough Trade'],
+      ['clone', 'Clone'],
+      ['redeye', 'Redeye'],
+      ['honest jons', 'Honest Jons'],
+      ['amazon', 'Amazon'],
+      ['rori boschetti', 'Rori Boschetti'],
+      ['xl recordings', 'XL Recordings'],
+      ['bleep', 'Bleep'],
+      ['boomkat', 'Boomkat'],
+      ['gramaphone', 'Gramaphone'],
+      ['dope jams', 'Dope Jams'],
+      ['piccadilly', 'Piccadilly'],
+      ['kompakt', 'Kompakt'],
+      ['rotation', 'Rotation'],
+      ['spinout', 'Spinout'],
+      ['technique', 'Technique'],
+    ].sort((a, b) => b[0].length - a[0].length);
+
+    const lower = cleaned.toLowerCase();
+    let foundCanonical = null, foundIdx = -1, foundLen = 0;
+    for (const [pattern, canonical] of shopAliases) {
+      const idx = lower.indexOf(pattern);
+      if (idx !== -1) {
+        // Per i pattern molto corti come "rob" o "rh ", controllo che siano "parola intera"
+        // (preceduti da inizio stringa o da spazio/inizio, e seguiti da spazio o fine)
+        if (pattern.length <= 4) {
+          const charBefore = idx > 0 ? lower[idx - 1] : ' ';
+          if (!/[\s.,;:]/.test(charBefore)) continue;
+        }
+        foundCanonical = canonical;
+        foundIdx = idx;
+        foundLen = pattern.length;
+        break;
+      }
+    }
+    if (foundCanonical) {
+      source = foundCanonical;
+      const before = cleaned.slice(0, foundIdx).trim();
+      const after = cleaned.slice(foundIdx + foundLen).trim();
+      // Tolgo "da", "in", "presso", "from" attorno al negozio
+      const beforeClean = before.replace(/\b(da|in|presso|@|from|dal sito|sul sito)\s*$/i, '').trim();
+      const rest = (beforeClean + ' ' + after).trim().replace(/\s+/g, ' ');
+      comment = rest || null;
+    } else {
+      // Nessun negozio conosciuto: tutto il testo restante diventa commento.
+      // La fonte verrà impostata a "Discogs" più avanti dal fallback se ci sono
+      // data/prezzo, altrimenti resta null.
+      cleaned = cleaned.replace(/^\s*(da|in|presso|@|from|dal sito|sul sito)\s+/i, '');
+      comment = cleaned || null;
+    }
+  }
+
+  // Fallback: se ci sono indizi di acquisto (data o prezzo) ma nessuna fonte
+  // riconosciuta, assumo che l'acquisto sia stato fatto su Discogs
+  if (!source && (date || priceVal)) {
+    source = 'Discogs';
+  }
+
+  return { date, source, price: priceVal, comment, raw };
+}
+
+/* CSV embedded — versione mobile/standalone */
+const EMBEDDED_CSV = "";
+
+/* ============================================================
+   STATO APP
+   ============================================================ */
+let allRecords = [];
+let currentGenre = 'ALL';
+let currentFormat = '';
+let currentSource = '';
+let currentBpmOnly = false;
+let currentSort = 'date_added_desc';
+let currentSearch = '';
+let DISCOGS_TOKEN = localStorage.getItem('discogs_token') || '';
+
+/* ============================================================
+   INDEXED DB — cache copertine/BPM e persistenza collezione
+   ============================================================ */
+let db = null;
+// Costruisce la chiave univoca per lo store records.
+// Su Discogs il release_id non e' univoco per istanza (le copie multiple dello
+// stesso disco hanno lo stesso release_id). Combiniamo con Date Added per ottenere
+// una chiave univoca per istanza nella collezione.
+function makeRecordKey(rec) {
+  if (!rec || !rec.releaseId) return null;
+  return String(rec.releaseId) + '|' + String(rec.dateAdded || '');
+}
+
+function openDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open('vinili_covers', 4);
+    req.onupgradeneeded = e => {
+      const d = e.target.result;
+      const oldVersion = e.oldVersion;
+      const tx = e.target.transaction;
+      if (!d.objectStoreNames.contains('covers')) d.createObjectStore('covers');
+      if (!d.objectStoreNames.contains('bpm')) d.createObjectStore('bpm');
+      // v3: store records con keyPath releaseId (collisioni su copie multiple).
+      // v4: chiave composta recordKey (= releaseId|dateAdded) per supportare istanze multiple.
+      if (oldVersion < 3) {
+        if (!d.objectStoreNames.contains('records')) {
+          d.createObjectStore('records', { keyPath: 'recordKey' });
+        }
+      } else if (oldVersion === 3) {
+        // Migrazione v3 -> v4: leggo tutti i record dal vecchio store, distruggo e ricreo
+        // con la nuova keyPath, poi li riscrivo annotando recordKey.
+        const oldStore = tx.objectStore('records');
+        const getAllReq = oldStore.getAll();
+        getAllReq.onsuccess = () => {
+          const oldRecords = getAllReq.result || [];
+          d.deleteObjectStore('records');
+          const newStore = d.createObjectStore('records', { keyPath: 'recordKey' });
+          for (const r of oldRecords) {
+            const key = makeRecordKey(r);
+            if (!key) continue;
+            newStore.put(Object.assign({}, r, { recordKey: key }));
+          }
+          console.log('[migrate v3->v4] migrati', oldRecords.length, 'record con nuova keyPath');
+        };
+      } else if (!d.objectStoreNames.contains('records')) {
+        // Caso fallback: store mancante per qualche motivo, lo creo con la nuova schema.
+        d.createObjectStore('records', { keyPath: 'recordKey' });
+      }
+    };
+    req.onsuccess = e => { db = e.target.result; resolve(db); };
+    req.onerror = e => reject(e);
+  });
+}
+function getCover(id) {
+  return new Promise(resolve => {
+    if (!db) return resolve(null);
+    const tx = db.transaction('covers', 'readonly');
+    const req = tx.objectStore('covers').get(String(id));
+    req.onsuccess = () => resolve(req.result || null);
+    req.onerror = () => resolve(null);
+  });
+}
+function setCover(id, url) {
+  if (!db) return;
+  const tx = db.transaction('covers', 'readwrite');
+  tx.objectStore('covers').put(url, String(id));
+}
+function getBpm(id) {
+  return new Promise(resolve => {
+    if (!db) return resolve(null);
+    const tx = db.transaction('bpm', 'readonly');
+    const req = tx.objectStore('bpm').get(String(id));
+    req.onsuccess = () => resolve(req.result || null);
+    req.onerror = () => resolve(null);
+  });
+}
+function setBpm(id, val) {
+  if (!db) return;
+  const tx = db.transaction('bpm', 'readwrite');
+  tx.objectStore('bpm').put(val, String(id));
+}
+
+function getAllRecords() {
+  return new Promise(resolve => {
+    if (!db) return resolve([]);
+    const tx = db.transaction('records', 'readonly');
+    const req = tx.objectStore('records').getAll();
+    req.onsuccess = () => resolve(req.result || []);
+    req.onerror = e => { console.warn('getAllRecords IDB error', e); resolve([]); };
+  });
+}
+
+function getAllRecordIds() {
+  return new Promise(resolve => {
+    if (!db) return resolve(new Set());
+    const tx = db.transaction('records', 'readonly');
+    const req = tx.objectStore('records').getAllKeys();
+    req.onsuccess = () => resolve(new Set((req.result || []).map(String)));
+    req.onerror = e => { console.warn('getAllRecordIds IDB error', e); resolve(new Set()); };
+  });
+}
+
+// Helper: apre una transazione readwrite con durability:'strict' se supportata
+// (fsync a disco prima di completare). Fallback al default se il browser non
+// supporta l'opzione (Safari iOS vecchi). 'strict' e' fondamentale per non
+// perdere record quando la pagina viene chiusa subito dopo un import.
+function __rwTx(storeName) {
+  try { return db.transaction(storeName, 'readwrite', { durability: 'strict' }); }
+  catch (_) { return db.transaction(storeName, 'readwrite'); }
+}
+
+function putRecords(records) {
+  return new Promise((resolve, reject) => {
+    if (!db) { console.warn('[putRecords] db non aperto'); return resolve(0); }
+    console.log('[putRecords] inizio, records ricevuti:', records.length);
+    const tx = __rwTx('records');
+    const store = tx.objectStore('records');
+    let written = 0, putErrors = 0;
+    let lastErr = null;
+    for (const r of records) {
+      if (!r || typeof r !== 'object' || !r.releaseId) continue;
+      const key = makeRecordKey(r);
+      if (!key) continue;
+      // Garantisco che recordKey sia presente nell'oggetto serializzato (e' la keyPath dello store)
+      const toWrite = (r.recordKey === key) ? r : Object.assign({}, r, { recordKey: key });
+      try {
+        const req = store.put(toWrite);
+        req.onerror = e => { putErrors++; lastErr = e.target.error || lastErr; };
+        written++;
+      } catch (err) {
+        putErrors++; lastErr = err;
+      }
+    }
+    console.log('[putRecords] put emessi:', written, 'errori sync:', putErrors);
+    tx.oncomplete = () => {
+      console.log('[putRecords] oncomplete, written:', written, 'putErrors:', putErrors);
+      if (putErrors > 0) console.warn('[putRecords] putErrors >0, lastErr:', lastErr);
+      resolve(written);
+    };
+    tx.onerror = e => { console.warn('[putRecords] tx error', e.target && e.target.error, 'lastErr:', lastErr); reject(e.target && e.target.error || e); };
+    tx.onabort = e => { console.warn('[putRecords] tx abort', e.target && e.target.error, 'lastErr:', lastErr); reject(e.target && e.target.error || e); };
+  });
+}
+
+function clearRecords() {
+  return new Promise((resolve, reject) => {
+    if (!db) return resolve();
+    const tx = __rwTx('records');
+    tx.objectStore('records').clear();
+    tx.oncomplete = () => resolve();
+    tx.onerror = e => { console.warn('clearRecords IDB error', e); reject(e); };
+    tx.onabort = e => { console.warn('clearRecords IDB abort', e); reject(e); };
+  });
+}
+
+/* ============================================================
+   FETCH COPERTINE (con rate limit gestito)
+   ============================================================ */
+
+// Scarica un'immagine e la converte in data URL base64, da salvare in IndexedDB.
+// Cosi' la copertina e' davvero offline: non dipende piu' dal CDN Discogs ne' dalla cache HTTP.
+async function fetchImageAsDataUrl(url) {
+  const resp = await fetch(url);
+  if (!resp.ok) throw new Error('img fetch ' + resp.status);
+  const blob = await resp.blob();
+  return await new Promise((resolve, reject) => {
+    const fr = new FileReader();
+    fr.onload = () => resolve(fr.result);
+    fr.onerror = () => reject(fr.error);
+    fr.readAsDataURL(blob);
+  });
+}
+
+// Una vecchia entry (URL Discogs salvata come stringa) e' "legacy" e va aggiornata
+// scaricando i bytes. I nuovi salvataggi sono data URL ("data:image/..."), ed entry
+// utente caricate manualmente sono gia' data URL via resizeImage().
+function isLegacyCoverUrl(val) {
+  return typeof val === 'string'
+      && val !== '__NONE__'
+      && !val.startsWith('data:');
+}
+
+const fetchQueue = [];
+const queuedIds = new Set(); // evita duplicati in coda
+const pendingCards = new Map(); // releaseId -> [imgEl, imgEl, ...] in attesa di copertina
+let fetching = false;
+let activeRequests = 0;
+const MAX_PER_MINUTE = 55; // margine di sicurezza sotto i 60
+const requestTimestamps = [];
+
+async function processQueue() {
+  if (fetching) return;
+  fetching = true;
+  while (fetchQueue.length > 0) {
+    // pulisco timestamp più vecchi di 60s
+    const now = Date.now();
+    while (requestTimestamps.length && requestTimestamps[0] < now - 60000) requestTimestamps.shift();
+    if (requestTimestamps.length >= MAX_PER_MINUTE) {
+      const wait = 60000 - (now - requestTimestamps[0]) + 100;
+      updateStatus(`Rate limit: attendo ${Math.ceil(wait/1000)}s (${fetchQueue.length} in coda)`);
+      await new Promise(r => setTimeout(r, wait));
+      continue;
+    }
+    const job = fetchQueue.shift();
+    requestTimestamps.push(Date.now());
+    updateStatus(`Carico copertine... ${fetchQueue.length} in coda`);
+    fetchOne(job).catch(() => {});
+    await new Promise(r => setTimeout(r, 1100)); // ~55/min
+  }
+  fetching = false;
+  hideStatus();
+}
+
+async function fetchOne({ releaseId, imgEl }) {
+  try {
+    const cachedCover = await getCover(releaseId);
+    const cachedBpm = await getBpm(releaseId);
+    const legacy = isLegacyCoverUrl(cachedCover);
+    const usableCachedCover = cachedCover && cachedCover !== '__NONE__';
+    const needsCoverFetch = !cachedCover || legacy;
+
+    // Quick paint: se ho qualcosa di mostrabile (anche legacy), lo applico subito
+    if (usableCachedCover) applyCoverToAll(releaseId, cachedCover, imgEl);
+
+    // Se non devo aggiornare nulla, esco
+    if (!needsCoverFetch && cachedBpm !== null) {
+      if (cachedBpm !== '__NONE__') applyBpmToAll(releaseId, cachedBpm);
+      return;
+    }
+
+    if (!DISCOGS_TOKEN) return;
+    const r = await fetch(`https://api.discogs.com/releases/${releaseId}?token=${DISCOGS_TOKEN}`, {
+      headers: { 'User-Agent': 'PontecomVinyls/1.0' }
+    });
+    if (!r.ok) return;
+    const data = await r.json();
+
+    // Cover: scarica bytes e salva come data URL (nuovo) o aggiorna vecchia entry legacy
+    if (needsCoverFetch) {
+      const url = data.images?.[0]?.uri150
+               || data.images?.[0]?.resource_url
+               || data.images?.[0]?.uri
+               || data.thumb;
+      if (url) {
+        try {
+          const dataUrl = await fetchImageAsDataUrl(url);
+          setCover(releaseId, dataUrl);
+          applyCoverToAll(releaseId, dataUrl, imgEl);
+        } catch (imgErr) {
+          // Discogs CDN ha rifiutato il fetch (CORS o rete): salvo solo la URL
+          // come ripiego, cosi' almeno l'<img src> funziona finche' c'e' connessione.
+          // Al prossimo precache verra' riprovata l'upgrade a data URL.
+          if (!cachedCover) {
+            setCover(releaseId, url);
+            applyCoverToAll(releaseId, url, imgEl);
+          }
+        }
+      } else if (!cachedCover) {
+        setCover(releaseId, '__NONE__');
+      }
+    }
+
+    // BPM (sempre, se non già in cache)
+    if (cachedBpm === null) {
+      const bpmInfo = extractBpm(data);
+      if (bpmInfo) {
+        setBpm(releaseId, bpmInfo);
+        applyBpmToAll(releaseId, bpmInfo);
+      } else {
+        // Marco come "no BPM" per non riprovare in futuro
+        setBpm(releaseId, '__NONE__');
+      }
+    }
+  } catch(e) { /* silent */ }
+}
+
+function extractBpm(data) {
+  // Discogs non ha un campo BPM strutturato standard. Le info si trovano in:
+  //  - data.notes (testo libero)
+  //  - data.tracklist[i].title (a volte: "Track Name (128 BPM)")
+  //  - data.tracklist[i].extraartists con role "BPM"
+  // Cerco numeri 60-200 con la parola "bpm" vicina (case-insensitive)
+  const bpms = new Set();
+  const re = /\b(\d{2,3})\s*(?:bpm|BPM)\b/g;
+  function scan(s) {
+    if (!s) return;
+    let m;
+    const r2 = new RegExp(re.source, 'gi');
+    while ((m = r2.exec(s)) !== null) {
+      const v = parseInt(m[1]);
+      if (v >= 60 && v <= 200) bpms.add(v);
+    }
+  }
+  scan(data.notes);
+  if (data.tracklist) {
+    for (const t of data.tracklist) {
+      scan(t.title);
+      // Caso: extraartists con role "BPM" e name = numero
+      if (t.extraartists) {
+        for (const ea of t.extraartists) {
+          if (ea.role && /bpm/i.test(ea.role)) {
+            const v = parseInt(ea.name);
+            if (v >= 60 && v <= 200) bpms.add(v);
+          }
+        }
+      }
+    }
+  }
+  if (!bpms.size) return null;
+  const arr = [...bpms].sort((a,b) => a - b);
+  return { min: arr[0], max: arr[arr.length-1], values: arr };
+}
+
+function applyBpmToAll(releaseId, bpmInfo) {
+  if (bpmInfo === '__NONE__') return; // niente BPM disponibili
+  // Aggiorno il record in memoria
+  const rec = allRecords.find(x => x.releaseId === releaseId);
+  if (rec) rec.bpm = formatBpm(bpmInfo);
+  // Aggiorno DOM in tutte le card visibili
+  document.querySelectorAll(`[data-bpm-for="${releaseId}"]`).forEach(el => {
+    el.textContent = formatBpm(bpmInfo) || '—';
+  });
+}
+
+function formatBpm(bpmInfo) {
+  if (!bpmInfo) return null;
+  if (bpmInfo.min === bpmInfo.max) return String(bpmInfo.min);
+  return `${bpmInfo.min}–${bpmInfo.max}`;
+}
+
+function applyCoverToAll(releaseId, url, primaryEl) {
+  // Applica alla card "principale" (quella che ha richiesto)
+  applyCover(primaryEl, url);
+  // E a tutte le altre card in attesa per lo stesso disco
+  const pending = pendingCards.get(releaseId);
+  if (pending) {
+    pending.forEach(el => applyCover(el, url));
+    pendingCards.delete(releaseId);
+  }
+}
+
+function applyCover(imgEl, url) {
+  if (!imgEl || !imgEl.parentNode) return;
+  if (url === '__NONE__') return;
+  const parent = imgEl.parentNode;
+  // Rimuovi img precedente se presente (caso: sostituzione copertina)
+  const existing = parent.querySelector('img.cover');
+  if (existing) existing.remove();
+  const img = document.createElement('img');
+  img.className = 'cover';
+  img.loading = 'lazy';
+  img.onload = () => {
+    const ph = parent.querySelector('.cover-placeholder');
+    if (ph) ph.remove();
+  };
+  img.src = url;
+  parent.insertBefore(img, imgEl);
+}
+
+function queueCover(releaseId, imgEl) {
+  if (!releaseId) return;
+  if (queuedIds.has(releaseId)) {
+    // Già in coda: registro questa card come pendente, e provo intanto la cache
+    if (!pendingCards.has(releaseId)) pendingCards.set(releaseId, []);
+    pendingCards.get(releaseId).push(imgEl);
+    getCover(releaseId).then(url => { if (url) applyCover(imgEl, url); });
+    return;
+  }
+  queuedIds.add(releaseId);
+  fetchQueue.push({ releaseId, imgEl });
+  showStatus();
+  processQueue();
+}
+
+// Stub: i BPM vengono già recuperati nella stessa chiamata API di queueCover.
+// Qui controllo solo se ci sono già in cache e li applico al DOM
+async function queueBpm(releaseId, cardEl) {
+  if (!releaseId) return;
+  const bpmInfo = await getBpm(releaseId);
+  if (bpmInfo !== null) applyBpmToAll(releaseId, bpmInfo);
+}
+
+function showStatus() { document.getElementById('statusBar').classList.add('show'); }
+function hideStatus() { document.getElementById('statusBar').classList.remove('show'); }
+function updateStatus(t) { document.getElementById('statusText').textContent = t; }
+
+/* ============================================================
+   PRE-CACHING: scarica in background TUTTE le copertine mancanti
+   ============================================================ */
+async function backgroundPrecache() {
+  if (!DISCOGS_TOKEN || !allRecords.length) return;
+  // Trovo tutti i releaseId che hanno cover OPPURE bpm mancanti
+  const missing = [];
+  for (const r of allRecords) {
+    if (!r.releaseId) continue;
+    if (queuedIds.has(r.releaseId)) continue;
+    const cachedCover = await getCover(r.releaseId);
+    const cachedBpm = await getBpm(r.releaseId);
+    // Devo scaricare se almeno uno dei due manca, oppure se la cover e' una vecchia
+    // entry URL-string da migrare a data URL (cosi' diventa offline-cached)
+    if (!cachedCover || isLegacyCoverUrl(cachedCover) || cachedBpm === null) missing.push(r.releaseId);
+  }
+  if (!missing.length) {
+    updateStatus('Tutto in cache (copertine + BPM)');
+    setTimeout(hideStatus, 2500);
+    return;
+  }
+  console.log(`[precache] ${missing.length} release da arricchire (cover o BPM mancanti)`);
+  for (const releaseId of missing) {
+    queuedIds.add(releaseId);
+    const dummy = document.createElement('div');
+    fetchQueue.push({ releaseId, imgEl: dummy });
+  }
+  showStatus();
+  processQueue();
+}
+
+/* ============================================================
+   COVER UPDATE: ritenta solo le copertine mancanti
+   - mai scaricate (cache = null)
+   - precedentemente fallite (cache = '__NONE__')
+   ============================================================ */
+async function retryMissingCovers() {
+  const msg = document.getElementById('retryMsg');
+  if (!DISCOGS_TOKEN) {
+    msg.textContent = '⚠ Manca il token Discogs (vedi sopra).';
+    msg.style.color = '#c0392b';
+    return;
+  }
+  if (!allRecords.length) {
+    msg.textContent = '⚠ Nessun record caricato. Carica prima il CSV.';
+    msg.style.color = '#c0392b';
+    return;
+  }
+  msg.style.color = '';
+  msg.textContent = 'Analisi cache in corso...';
+
+  // Trovo i releaseId con cover mancante o falliti in passato
+  const toRetry = [];
+  for (const r of allRecords) {
+    if (!r.releaseId) continue;
+    if (queuedIds.has(r.releaseId)) continue; // già in coda in questa sessione
+    const cached = await getCover(r.releaseId);
+    if (cached === null || cached === '__NONE__') {
+      toRetry.push(r.releaseId);
+    }
+  }
+
+  if (!toRetry.length) {
+    msg.textContent = '✓ Tutte le copertine disponibili sono già in cache.';
+    return;
+  }
+
+  // Per i '__NONE__' devo cancellare l'entry, altrimenti fetchOne le considera già processate
+  // (nel ramo "cachedCover && cachedBpm !== null" applyCoverToAll ignora __NONE__ ma esce subito)
+  if (db) {
+    const tx = db.transaction('covers', 'readwrite');
+    const store = tx.objectStore('covers');
+    for (const id of toRetry) {
+      const r = await new Promise(res => {
+        const req = store.get(String(id));
+        req.onsuccess = () => res(req.result);
+        req.onerror = () => res(null);
+      });
+      if (r === '__NONE__') store.delete(String(id));
+    }
+  }
+
+  // Accodo
+  for (const releaseId of toRetry) {
+    queuedIds.add(releaseId);
+    const dummy = document.createElement('div');
+    fetchQueue.push({ releaseId, imgEl: dummy });
+  }
+
+  msg.textContent = `In coda: ${toRetry.length} copertine da riprovare. Vedi la barra di stato in basso.`;
+  showStatus();
+  processQueue();
+}
+
+/* ============================================================
+   HANDLER FILE
+   ============================================================ */
+const dropZone = document.getElementById('dropZone');
+const fileInput = document.getElementById('fileInput');
+dropZone.addEventListener('click', () => fileInput.click());
+dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag'));
+dropZone.addEventListener('drop', e => {
+  e.preventDefault();
+  dropZone.classList.remove('drag');
+  if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+});
+fileInput.addEventListener('change', e => {
+  if (e.target.files.length) handleFile(e.target.files[0]);
+});
+var __btn2 = document.getElementById('btnReupload2');
+if (__btn2) __btn2.addEventListener('click', function(){ fileInput.click(); });
+document.getElementById('btnPrivacy').addEventListener('click', () => {
+  // Se i prezzi sono già visibili, un click li rinasconde (logout)
+  if (document.body.classList.contains('show-private')) {
+    document.body.classList.remove('show-private');
+    return;
+  }
+  // Altrimenti chiedo la password
+  var pwd = prompt('Password per mostrare i prezzi:');
+  if (pwd === null) return; // annullato
+  if (pwd === 'studio') {
+    document.body.classList.add('show-private');
+  } else {
+    alert('Password errata.');
+  }
+});
+
+function handleFile(f) {
+  const reader = new FileReader();
+  reader.onload = e => loadData(e.target.result);
+  reader.readAsText(f);
+}
+
+async function loadData(text) {
+  // FAIL-FORWARD: nascondo subito l'uploader e mostro la view, così
+  // anche se qualcosa crasha più sotto l'utente non resta bloccato sul "Carica il tuo export Discogs"
+  try {
+    var iu = document.getElementById('initialUploader');
+    var th = document.getElementById('topHeader');
+    var cv = document.getElementById('collectionView');
+    if (iu) iu.style.display = 'none';
+    if (th) th.style.display = 'flex';
+    if (cv) cv.style.display = 'block';
+  } catch (e) { __reportErr('hide initial UI', e); }
+
+  try {
+    var rows = parseCSV(text);
+    allRecords = rows.map(function(r) {
+      var note = parseNote(r['Collection Notes'] || '');
+      var released = parseInt(r['Released']) || null;
+      var dateAdded = r['Date Added'] || '';
+      var releaseId = r['release_id'] || '';
+      var rec = {
+        catalog: r['Catalog#'] || '',
+        artist: r['Artist'] || '',
+        title: r['Title'] || '',
+        label: r['Label'] || '',
+        format: r['Format'] || '',
+        released: released,
+        releaseId: releaseId,
+        genre: r['CollectionFolder'] || 'Uncategorized',
+        dateAdded: dateAdded,
+        mediaCondition: r['Collection Media Condition'] || '',
+        sleeveCondition: r['Collection Sleeve Condition'] || '',
+        collectionFormat: (r['Collection Format'] || '').replace(/\n/g, '').trim(),
+        note: note,
+        bpm: null
+      };
+      rec.recordKey = makeRecordKey(rec);
+      return rec;
+    });
+  } catch (e) {
+    __reportErr('parseCSV / map', e);
+    allRecords = allRecords || [];
+  }
+
+  // Persisti i record nello store IndexedDB. Calcolo nuovi vs aggiornati prima di scrivere.
+  // IMPORTANTE: il salvataggio impiega centinaia di ms; impediamo all'utente di chiudere la
+  // pagina prima del completamento via beforeunload, altrimenti la transazione viene annullata
+  // e solo una parte dei record finisce in DB.
+  function __setStatus(text) {
+    try {
+      var __st = document.getElementById('statusText');
+      if (__st) { __st.textContent = text; }
+      try { showStatus(); } catch(_) {}
+    } catch(_) {}
+  }
+  function __beforeUnloadWarning(e) {
+    e.preventDefault();
+    e.returnValue = 'Salvataggio in corso, attendi qualche secondo prima di chiudere.';
+    return e.returnValue;
+  }
+  try {
+    if (db) {
+      const existingIds = await getAllRecordIds();
+      let nuovi = 0, aggiornati = 0;
+      for (const r of allRecords) {
+        if (!r.releaseId) continue;
+        if (existingIds.has(String(r.releaseId))) aggiornati++;
+        else nuovi++;
+      }
+      __setStatus(`Salvataggio nel DB di ${allRecords.length} record... NON chiudere la pagina`);
+      window.addEventListener('beforeunload', __beforeUnloadWarning);
+      let written = 0;
+      try {
+        written = await putRecords(allRecords);
+      } finally {
+        window.removeEventListener('beforeunload', __beforeUnloadWarning);
+      }
+      // Verifica post-scrittura: rileggo il count effettivo dal DB.
+      let dbCount = -1;
+      try {
+        dbCount = await new Promise((res, rej) => {
+          const tx = db.transaction('records', 'readonly');
+          const req = tx.objectStore('records').count();
+          req.onsuccess = () => res(req.result);
+          req.onerror = () => rej(req.error);
+        });
+      } catch(_) {}
+      const skipped = allRecords.length - written;
+      var __toast = `Import completato: ${nuovi} nuovi, ${aggiornati} aggiornati`;
+      if (skipped > 0) __toast += ` (${skipped} senza releaseId)`;
+      if (dbCount >= 0) __toast += ` — DB: ${dbCount}`;
+      console.log('[import]', __toast);
+      __setStatus(__toast);
+    } else {
+      console.warn('[import] DB non disponibile, record non persistiti');
+      __setStatus('Import: DB non disponibile, dati NON salvati');
+    }
+  } catch (e) {
+    window.removeEventListener('beforeunload', __beforeUnloadWarning);
+    __reportErr('persist records', e);
+  }
+
+  try {
+    var densPref = 'normal';
+    try { densPref = localStorage.getItem('density_pref') || 'normal'; } catch(_) {}
+    var ds = document.getElementById('densitySelect');
+    if (ds) ds.value = densPref;
+    applyView(densPref);
+  } catch (e) { __reportErr('applyView', e); }
+
+  // Pre-popolo i BPM dalla cache esistente — se IndexedDB non c'è (Private Mode iOS),
+  // andiamo avanti comunque
+  function __afterCache() {
+    try { buildGenreTabs(); }    catch (e) { __reportErr('buildGenreTabs', e); }
+    try { buildFormatFilter(); } catch (e) { __reportErr('buildFormatFilter', e); }
+    try { buildSourceFilter(); } catch (e) { __reportErr('buildSourceFilter', e); }
+    try { buildStats(); }        catch (e) { __reportErr('buildStats', e); }
+    try { render(); }            catch (e) { __reportErr('render', e); }
+    try { updateSubtitle(); }    catch (e) { __reportErr('updateSubtitle', e); }
+    try { setTimeout(function(){ try { backgroundPrecache(); } catch(_){} }, 1500); } catch(_) {}
+  }
+  try {
+    var p = prepopulateBpmFromCache();
+    if (p && typeof p.then === 'function') {
+      p.then(__afterCache, function(e){ __reportErr('prepopulateBpmFromCache(reject)', e); __afterCache(); });
+    } else {
+      __afterCache();
+    }
+  } catch (e) {
+    __reportErr('prepopulateBpmFromCache(throw)', e);
+    __afterCache();
+  }
+}
+
+async function prepopulateBpmFromCache() {
+  if (!db) return;
+  for (const r of allRecords) {
+    if (!r.releaseId) continue;
+    const bpm = await getBpm(r.releaseId);
+    if (bpm && bpm !== '__NONE__') r.bpm = formatBpm(bpm);
+  }
+}
+
+function updateSubtitle() {
+  document.getElementById('subtitleText').textContent = `${allRecords.length} dischi · aggiornato al ${new Date().toLocaleDateString('it-IT')}`;
+}
+
+/* ============================================================
+   FILTRI / TAB
+   ============================================================ */
+function buildGenreTabs() {
+  const counts = {};
+  allRecords.forEach(r => counts[r.genre] = (counts[r.genre] || 0) + 1);
+  const sorted = Object.entries(counts).sort((a,b) => b[1] - a[1]);
+  const tabs = document.getElementById('genreTabs');
+  tabs.innerHTML = '';
+  const allBtn = document.createElement('button');
+  allBtn.className = 'genre-tab active';
+  allBtn.dataset.genre = 'ALL';
+  allBtn.innerHTML = `Tutti <span class="count">${allRecords.length}</span>`;
+  tabs.appendChild(allBtn);
+  sorted.forEach(([g, c]) => {
+    const b = document.createElement('button');
+    b.className = 'genre-tab';
+    b.dataset.genre = g;
+    b.innerHTML = `${g} <span class="count">${c}</span>`;
+    tabs.appendChild(b);
+  });
+  tabs.addEventListener('click', e => {
+    const btn = e.target.closest('.genre-tab');
+    if (!btn) return;
+    tabs.querySelectorAll('.genre-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    currentGenre = btn.dataset.genre;
+    render();
+  });
+}
+
+function buildFormatFilter() {
+  const counts = {};
+  allRecords.forEach(r => {
+    const f = r.collectionFormat || '(non specificato)';
+    counts[f] = (counts[f] || 0) + 1;
+  });
+  const sel = document.getElementById('formatFilter');
+  sel.innerHTML = '<option value="">Tutti i formati</option>';
+  Object.entries(counts).sort((a,b) => b[1] - a[1]).forEach(([f, c]) => {
+    const o = document.createElement('option');
+    o.value = f === '(non specificato)' ? '__none__' : f;
+    o.textContent = `${f} (${c})`;
+    sel.appendChild(o);
+  });
+}
+
+function buildSourceFilter() {
+  const counts = {};
+  let withoutSource = 0;
+  allRecords.forEach(r => {
+    if (r.note.source) counts[r.note.source] = (counts[r.note.source] || 0) + 1;
+    else withoutSource++;
+  });
+  const sel = document.getElementById('sourceFilter');
+  sel.innerHTML = '<option value="">Tutte le fonti</option>';
+  Object.entries(counts).sort((a,b) => b[1] - a[1]).forEach(([s, c]) => {
+    const o = document.createElement('option');
+    o.value = s;
+    o.textContent = `${s} (${c})`;
+    sel.appendChild(o);
+  });
+  if (withoutSource > 0) {
+    const o = document.createElement('option');
+    o.value = '__none__';
+    o.textContent = `(senza fonte) (${withoutSource})`;
+    sel.appendChild(o);
+  }
+}
+
+document.getElementById('formatFilter').addEventListener('change', e => {
+  currentFormat = e.target.value;
+  render();
+});
+document.getElementById('sourceFilter').addEventListener('change', e => {
+  currentSource = e.target.value;
+  render();
+});
+document.getElementById('bpmOnlyFilter').addEventListener('change', e => {
+  currentBpmOnly = e.target.checked;
+  render();
+});
+document.getElementById('sortBy').addEventListener('change', e => {
+  currentSort = e.target.value;
+  render();
+});
+document.getElementById('searchInput').addEventListener('input', e => {
+  currentSearch = e.target.value.toLowerCase().trim();
+  render();
+});
+document.getElementById('densitySelect').addEventListener('change', e => {
+  const v = e.target.value;
+  applyView(v);
+  localStorage.setItem('density_pref', v);
+});
+
+function applyView(v) {
+  const shelf = document.getElementById('shelf');
+  const listHeader = document.getElementById('listHeader');
+  shelf.classList.remove('density-dense', 'density-comfy', 'view-list');
+  listHeader.classList.remove('show');
+  if (v === 'dense') shelf.classList.add('density-dense');
+  if (v === 'comfy') shelf.classList.add('density-comfy');
+  if (v === 'list') {
+    shelf.classList.add('view-list');
+    listHeader.classList.add('show');
+  }
+  // Ri-renderizzo perché la struttura HTML delle card cambia tra griglia e lista
+  if (allRecords.length) render();
+}
+
+/* ============================================================
+   STATS
+   ============================================================ */
+function buildStats() {
+  const stats = document.getElementById('statsBar');
+  const filtered = getFiltered();
+  const total = filtered.length;
+  const withPrice = filtered.filter(r => r.note.price);
+  const totalSpent = withPrice.reduce((s,r) => s + r.note.price, 0);
+  const avgPrice = withPrice.length ? totalSpent / withPrice.length : 0;
+  const genres = new Set(filtered.map(r => r.genre)).size;
+  const withBpm = filtered.filter(r => r.bpm).length;
+  const fmt = n => n.toLocaleString('it-IT', { useGrouping: 'always' });
+  const fmt2 = n => n.toLocaleString('it-IT', { useGrouping: 'always', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  stats.innerHTML = `
+    <div class="stat"><div class="num">${fmt(total)}</div><div class="label">Dischi</div></div>
+    <div class="stat"><div class="num">${fmt(genres)}</div><div class="label">Generi</div></div>
+    <div class="stat private"><div class="num">€ ${fmt(Math.round(totalSpent))}</div><div class="label">Spesa totale</div></div>
+    <div class="stat private"><div class="num">€ ${fmt2(avgPrice)}</div><div class="label">Prezzo medio</div></div>
+    <div class="stat"><div class="num">${fmt(withBpm)}</div><div class="label">Con BPM</div></div>
+  `;
+}
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+function getFiltered() {
+  let list = allRecords;
+  if (currentGenre !== 'ALL') list = list.filter(r => r.genre === currentGenre);
+  if (currentFormat) {
+    if (currentFormat === '__none__') list = list.filter(r => !r.collectionFormat);
+    else list = list.filter(r => r.collectionFormat === currentFormat);
+  }
+  if (currentSource) {
+    if (currentSource === '__none__') list = list.filter(r => !r.note.source);
+    else list = list.filter(r => r.note.source === currentSource);
+  }
+  if (currentBpmOnly) list = list.filter(r => r.bpm);
+  if (currentSearch) {
+    list = list.filter(r =>
+      r.artist.toLowerCase().includes(currentSearch) ||
+      r.title.toLowerCase().includes(currentSearch) ||
+      r.label.toLowerCase().includes(currentSearch) ||
+      (r.note.source || '').toLowerCase().includes(currentSearch) ||
+      (r.note.comment || '').toLowerCase().includes(currentSearch) ||
+      (r.note.raw || '').toLowerCase().includes(currentSearch)
+    );
+  }
+  list = [...list].sort((a, b) => {
+    switch (currentSort) {
+      case 'date_added_desc': return (b.dateAdded || '').localeCompare(a.dateAdded || '');
+      case 'date_added_asc': return (a.dateAdded || '').localeCompare(b.dateAdded || '');
+      case 'artist_asc': return a.artist.localeCompare(b.artist);
+      case 'price_desc': return (b.note.price || 0) - (a.note.price || 0);
+      case 'price_asc': return (a.note.price || Infinity) - (b.note.price || Infinity);
+      case 'released_desc': return (b.released || 0) - (a.released || 0);
+      case 'released_asc': return (a.released || 9999) - (b.released || 9999);
+      case 'bpm_asc': return (bpmNumeric(a) || Infinity) - (bpmNumeric(b) || Infinity);
+      case 'bpm_desc': return (bpmNumeric(b) || 0) - (bpmNumeric(a) || 0);
+      default: return 0;
+    }
+  });
+  return list;
+}
+
+function bpmNumeric(r) {
+  if (!r.bpm) return null;
+  const m = String(r.bpm).match(/^(\d+)/);
+  return m ? parseInt(m[1]) : null;
+}
+
+function render() {
+  const list = getFiltered();
+  const shelf = document.getElementById('shelf');
+  shelf.innerHTML = '';
+  if (!list.length) {
+    shelf.innerHTML = '<div class="empty">Nessun disco trovato con questi filtri.</div>';
+    buildStats();
+    return;
+  }
+  // Renderizzo in batch per performance
+  const FIRST_BATCH = 200;
+  list.slice(0, FIRST_BATCH).forEach((r, i) => shelf.appendChild(makeCard(r, i)));
+  if (list.length > FIRST_BATCH) {
+    let idx = FIRST_BATCH;
+    const sentinel = document.createElement('div');
+    sentinel.style.gridColumn = '1 / -1';
+    sentinel.style.height = '40px';
+    shelf.appendChild(sentinel);
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const next = list.slice(idx, idx + 200);
+          next.forEach((r, i) => shelf.insertBefore(makeCard(r, idx + i), sentinel));
+          idx += 200;
+          if (idx >= list.length) { obs.disconnect(); sentinel.remove(); }
+        }
+      });
+    });
+    obs.observe(sentinel);
+  }
+  buildStats();
+}
+
+function makeCard(r, i) {
+  const isList = document.getElementById('shelf').classList.contains('view-list');
+  const card = document.createElement('div');
+  card.className = 'vinyl-card';
+  card.addEventListener('click', () => openModal(r));
+
+  // Cover (comune a entrambe le viste)
+  const cover = document.createElement('div');
+  cover.className = 'cover-wrap';
+  const ph = document.createElement('div');
+  ph.className = 'cover-placeholder';
+  const phLoad = DISCOGS_TOKEN ? '<div class="ph-loading">caricamento...</div>' : '<div class="ph-loading">imposta token Discogs</div>';
+  ph.innerHTML = `<div class="ph-artist">${escapeHtml(r.artist).toUpperCase()}</div><div class="ph-title">${escapeHtml(r.title)}</div>${phLoad}`;
+  cover.appendChild(ph);
+  const sentinel = document.createElement('div');
+  sentinel.style.position = 'absolute';
+  sentinel.style.inset = '0';
+  cover.appendChild(sentinel);
+
+  // Lazy load
+  const io = new IntersectionObserver((entries, o) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        queueCover(r.releaseId, sentinel);
+        queueBpm(r.releaseId, card);
+        o.disconnect();
+      }
+    });
+  }, { rootMargin: '200px' });
+  io.observe(card);
+
+  card.appendChild(cover);
+
+  const priceTxt = r.note.price ? `€ ${r.note.price.toFixed(0)}` : '—';
+  const fmtTxt = r.collectionFormat || '—';
+  const bpmTxt = r.bpm || '—';
+  const yearTxt = r.released || '—';
+
+  if (isList) {
+    // Vista LISTA: 6 colonne dirette del grid (cover + titolo + 4 metadati)
+    const titleBlock = document.createElement('div');
+    titleBlock.className = 'list-title-block';
+    // Stringa metadati per il rendering mobile (CSS ::after legge data-meta)
+    var __metaParts = [];
+    if (yearTxt && yearTxt !== '—') __metaParts.push(yearTxt);
+    if (fmtTxt && fmtTxt !== '—') __metaParts.push(fmtTxt);
+    if (bpmTxt && bpmTxt !== '—') __metaParts.push(bpmTxt + ' BPM');
+    titleBlock.setAttribute('data-meta', __metaParts.join(' · '));
+    titleBlock.innerHTML = `
+      <div class="card-artist">${escapeHtml(r.artist)}</div>
+      <div class="card-title">${escapeHtml(r.title)}</div>
+    `;
+    const fmtCell = document.createElement('div');
+    fmtCell.className = 'list-cell list-format';
+    fmtCell.textContent = fmtTxt;
+
+    const bpmCell = document.createElement('div');
+    bpmCell.className = 'list-cell list-bpm';
+    bpmCell.dataset.bpmFor = r.releaseId;
+    bpmCell.textContent = bpmTxt;
+
+    const priceCell = document.createElement('div');
+    priceCell.className = 'list-cell list-price';
+    priceCell.textContent = priceTxt;
+
+    const yearCell = document.createElement('div');
+    yearCell.className = 'list-cell list-year';
+    yearCell.textContent = yearTxt;
+
+    card.appendChild(titleBlock);
+    card.appendChild(fmtCell);
+    card.appendChild(bpmCell);
+    card.appendChild(priceCell);
+    card.appendChild(yearCell);
+  } else {
+    // Vista GRIGLIA: struttura compatta sotto la cover
+    const info = document.createElement('div');
+    info.className = 'card-info';
+    const priceHtml = r.note.price
+      ? `<span class="card-price">${priceTxt}</span>`
+      : `<span style="opacity:0.4">—</span>`;
+    const fmtHtml = `<span class="card-format">${escapeHtml(fmtTxt)}</span>`;
+    info.innerHTML = `
+      <div class="card-artist">${escapeHtml(r.artist)}</div>
+      <div class="card-title">${escapeHtml(r.title)}</div>
+      <div class="card-meta">${priceHtml} ${fmtHtml}</div>
+    `;
+    card.appendChild(info);
+  }
+
+  return card;
+}
+
+/* ============================================================
+   MODALE
+   ============================================================ */
+function openModal(r) {
+  const cover = document.getElementById('modalCover');
+  const body = document.getElementById('modalBody');
+  // Placeholder iniziale + pulsante upload
+  function renderCoverArea(hasImage, imageUrl) {
+    if (hasImage) {
+      cover.innerHTML = `
+        <img src="${imageUrl}" style="width:100%;height:100%;object-fit:cover;">
+        <button class="cover-upload-btn" onclick="document.getElementById('coverUploadInput').click()" title="Sostituisci copertina">↻</button>
+      `;
+    } else {
+      cover.innerHTML = `
+        <div class="cover-placeholder" style="position:relative;height:100%;">
+          <div class="ph-artist">${escapeHtml(r.artist).toUpperCase()}</div>
+          <div class="ph-title">${escapeHtml(r.title)}</div>
+          <button class="cover-upload-btn-big" onclick="document.getElementById('coverUploadInput').click()">
+            + Carica copertina
+          </button>
+        </div>
+      `;
+    }
+  }
+  renderCoverArea(false);
+  // prova a caricare la copertina dalla cache
+  getCover(r.releaseId).then(url => {
+    if (url && url !== '__NONE__') renderCoverArea(true, url);
+  });
+
+  // Setup file input per upload (creato una volta sola)
+  let uploadInput = document.getElementById('coverUploadInput');
+  if (!uploadInput) {
+    uploadInput = document.createElement('input');
+    uploadInput.type = 'file';
+    uploadInput.accept = 'image/*';
+    uploadInput.id = 'coverUploadInput';
+    uploadInput.style.display = 'none';
+    document.body.appendChild(uploadInput);
+  }
+  // Sostituisco l'handler ad ogni apertura per puntare al disco corrente
+  uploadInput.value = ''; // reset per consentire ri-upload stesso file
+  uploadInput.onchange = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    if (!r.releaseId) {
+      alert('Questo disco non ha un release_id, non posso salvare la copertina.');
+      return;
+    }
+    try {
+      // Ridimensiono a max 600px lato lungo per non sprecare spazio in IndexedDB
+      const dataUrl = await resizeImage(file, 600);
+      setCover(r.releaseId, dataUrl);
+      // Aggiorno la modale
+      renderCoverArea(true, dataUrl);
+      // Aggiorno anche tutte le card visibili in pagina
+      const pending = pendingCards.get(r.releaseId) || [];
+      pending.forEach(el => applyCover(el, dataUrl));
+      // Cerco anche altre card con la stessa releaseId che potrebbero essere visibili
+      document.querySelectorAll('.vinyl-card').forEach(card => {
+        // Aggiorno solo se la card è di questo disco
+        // Uso il fatto che la cover-wrap contiene il sentinel
+        const cw = card.querySelector('.cover-wrap');
+        if (!cw) return;
+        // Trick: la card non ha un attributo release_id, lo aggiungo qui
+        // per farlo trovare. In alternativa, rerender forzato.
+      });
+      // Soluzione più semplice: rerender della pagina
+      render();
+    } catch(err) {
+      alert('Errore caricando l\'immagine: ' + err.message);
+    }
+  };
+
+  const fields = [];
+  if (r.label) fields.push(['Etichetta', r.label]);
+  if (r.format) fields.push(['Formato', r.format]);
+  if (r.released) fields.push(['Anno uscita', r.released]);
+  if (r.bpm) fields.push(['BPM', r.bpm]);
+  if (r.catalog) fields.push(['Catalogo', r.catalog]);
+  if (r.note.date) fields.push(['Acquistato il', `${String(r.note.date.d).padStart(2,'0')}/${String(r.note.date.m).padStart(2,'0')}/${r.note.date.y}`]);
+  if (r.note.source) fields.push(['Fonte / negozio', r.note.source]);
+  if (r.mediaCondition) fields.push(['Condizione media', r.mediaCondition]);
+  if (r.sleeveCondition) fields.push(['Condizione copertina', r.sleeveCondition]);
+  if (r.dateAdded) {
+    const d = r.dateAdded.split(' ')[0].split('-').reverse().join('/');
+    fields.push(['Aggiunto in collezione', d]);
+  }
+
+  let html = `
+    <div class="modal-genre">${escapeHtml(r.genre)}</div>
+    <h2 class="modal-artist">${escapeHtml(r.artist)}</h2>
+    <div class="modal-title">${escapeHtml(r.title)}</div>
+    <div class="modal-grid">
+  `;
+  if (r.note.price) {
+    html += `<div class="modal-field"><div class="k">Prezzo pagato</div><div class="v price">€ ${r.note.price.toFixed(2)}</div></div>`;
+  }
+  fields.forEach(([k, v]) => {
+    html += `<div class="modal-field"><div class="k">${k}</div><div class="v">${escapeHtml(String(v))}</div></div>`;
+  });
+  if (r.note.comment) {
+    html += `<div class="modal-notes"><strong>Note:</strong> ${escapeHtml(r.note.comment)}</div>`;
+  }
+  if (r.note.raw && (!r.note.date && !r.note.price && !r.note.source)) {
+    html += `<div class="modal-notes"><strong>Nota originale:</strong> ${escapeHtml(r.note.raw)}</div>`;
+  }
+  html += `</div>`;
+  if (r.releaseId) {
+    html += `<button class="modal-link" onclick="window.open('https://www.discogs.com/release/${r.releaseId}','_blank')">Apri su Discogs ↗</button>`;
+  }
+  body.innerHTML = html;
+  document.getElementById('detailModal').classList.add('show');
+}
+function closeModal() { document.getElementById('detailModal').classList.remove('show'); }
+document.getElementById('detailModal').addEventListener('click', e => {
+  if (e.target.id === 'detailModal') closeModal();
+});
+
+/* ============================================================
+   IMPOSTAZIONI TOKEN
+   ============================================================ */
+document.getElementById('btnSettings').addEventListener('click', () => {
+  document.getElementById('tokenInput').value = DISCOGS_TOKEN;
+  updateCacheStats();
+  document.getElementById('settingsModal').classList.add('show');
+});
+
+async function updateCacheStats() {
+  if (!db) return;
+  // Conteggio cover
+  const txC = db.transaction('covers', 'readonly');
+  const reqC = txC.objectStore('covers').count();
+  // Conteggio BPM totali e BPM "vuoti" (__NONE__)
+  const txB = db.transaction('bpm', 'readonly');
+  const txR = db.transaction('records', 'readonly');
+  const reqR = txR.objectStore('records').count();
+  const storeB = txB.objectStore('bpm');
+  const reqAllKeys = storeB.getAllKeys();
+  const reqAllVals = storeB.getAll();
+  Promise.all([
+    new Promise((res, rej) => { reqC.onsuccess = () => res(reqC.result); reqC.onerror = () => rej(reqC.error); }),
+    new Promise((res, rej) => { reqAllKeys.onsuccess = () => res(reqAllKeys.result); reqAllKeys.onerror = () => rej(reqAllKeys.error); }),
+    new Promise((res, rej) => { reqAllVals.onsuccess = () => res(reqAllVals.result); reqAllVals.onerror = () => rej(reqAllVals.error); }),
+    new Promise((res, rej) => { reqR.onsuccess = () => res(reqR.result); reqR.onerror = () => rej(reqR.error); })
+  ]).then(([nC, bpmKeys, bpmVals, nR]) => {
+    const totalBpm = bpmKeys.length;
+    const noneBpm = bpmVals.filter(v => v === '__NONE__').length;
+    const realBpm = totalBpm - noneBpm;
+    const totalRecords = allRecords.length;
+    const recordsWithReleaseId = allRecords.filter(r => r.releaseId).length;
+    const stillToProcess = recordsWithReleaseId - totalBpm;
+    document.getElementById('cacheStats').innerHTML = `
+      <div><strong>${nR}</strong> record in DB collezione</div>
+      <div><strong>${nC}</strong> copertine in cache</div>
+      <div style="margin-top:6px;"><strong>${totalBpm}</strong> release con BPM verificati su Discogs:</div>
+      <div style="margin-left:14px; color:var(--accent-3);">→ <strong>${realBpm}</strong> con BPM trovati</div>
+      <div style="margin-left:14px; color:var(--ink-mute);">→ <strong>${noneBpm}</strong> senza BPM su Discogs (marcati per non riprovare)</div>
+      <div style="margin-top:6px;">Ancora da processare: <strong>${stillToProcess}</strong> release su ${recordsWithReleaseId}</div>
+    `;
+  }).catch(err => {
+    __reportErr('updateCacheStats', err);
+    const el = document.getElementById('cacheStats');
+    if (el) el.innerHTML = '<div style="color:var(--accent);">Errore lettura statistiche (vedi console).</div>';
+  });
+}
+
+function exportCache() {
+  if (!db) return;
+  const txC = db.transaction('covers', 'readonly');
+  const storeC = txC.objectStore('covers');
+  const txB = db.transaction('bpm', 'readonly');
+  const storeB = txB.objectStore('bpm');
+  const txR = db.transaction('records', 'readonly');
+  const storeR = txR.objectStore('records');
+  Promise.all([
+    new Promise((res, rej) => { const q = storeC.getAllKeys(); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }),
+    new Promise((res, rej) => { const q = storeC.getAll(); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }),
+    new Promise((res, rej) => { const q = storeB.getAllKeys(); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }),
+    new Promise((res, rej) => { const q = storeB.getAll(); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }),
+    new Promise((res, rej) => { const q = storeR.getAll(); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); })
+  ]).then(([keysC, valsC, keysB, valsB, valsR]) => {
+    const covers = {}, bpm = {};
+    keysC.forEach((k, i) => covers[k] = valsC[i]);
+    keysB.forEach((k, i) => bpm[k] = valsB[i]);
+    const payload = { version: 3, covers, bpm, records: valsR || [] };
+    const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `vinili-cache-${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    document.getElementById('cacheMsg').textContent = `Esportate ${keysC.length} copertine, ${keysB.length} BPM, ${(valsR||[]).length} record.`;
+    document.getElementById('cacheMsg').style.color = 'var(--accent-3)';
+  }).catch(err => {
+    __reportErr('exportCache', err);
+    const msgEl = document.getElementById('cacheMsg');
+    if (msgEl) {
+      msgEl.textContent = 'Errore durante l\'esportazione (vedi console).';
+      msgEl.style.color = 'var(--accent)';
+    }
+  });
+}
+
+async function importCache(e) {
+  const file = e.target.files[0];
+  if (!file || !db) return;
+  const text = await file.text();
+  let data;
+  try { data = JSON.parse(text); }
+  catch(err) {
+    document.getElementById('cacheMsg').textContent = 'File non valido.';
+    document.getElementById('cacheMsg').style.color = 'var(--accent)';
+    return;
+  }
+  // Compatibilità retro:
+  //   - version 3: { covers, bpm, records }
+  //   - version 2: { covers, bpm } (no records)
+  //   - no version: oggetto è la mappa cover diretta
+  let coversObj, bpmObj, recordsArr;
+  if (data.version === 3) {
+    coversObj = data.covers || {};
+    bpmObj = data.bpm || {};
+    recordsArr = Array.isArray(data.records) ? data.records : [];
+  } else if (data.version === 2) {
+    coversObj = data.covers || {};
+    bpmObj = data.bpm || {};
+    recordsArr = [];
+  } else {
+    coversObj = data;
+    bpmObj = {};
+    recordsArr = [];
+  }
+  let imported = 0, importedBpm = 0, importedRec = 0;
+  let recordsFailed = false;
+  for (const k of Object.keys(coversObj)) {
+    const tx = db.transaction('covers', 'readwrite');
+    tx.objectStore('covers').put(coversObj[k], k);
+    imported++;
+  }
+  for (const k of Object.keys(bpmObj)) {
+    const tx = db.transaction('bpm', 'readwrite');
+    tx.objectStore('bpm').put(bpmObj[k], k);
+    importedBpm++;
+  }
+  if (recordsArr.length > 0) {
+    try {
+      importedRec = await putRecords(recordsArr);
+    } catch (err) {
+      __reportErr('importCache putRecords', err);
+      recordsFailed = true;
+    }
+  }
+  let msg = `Importati ${imported} copertine e ${importedBpm} BPM`;
+  if (importedRec > 0) msg += ` e ${importedRec} record`;
+  msg += recordsFailed ? ' — ERRORE nel salvataggio record (vedi console).' : '. Ricarica la pagina.';
+  document.getElementById('cacheMsg').textContent = msg;
+  document.getElementById('cacheMsg').style.color = recordsFailed ? 'var(--accent)' : 'var(--accent-3)';
+  setTimeout(updateCacheStats, 500);
+}
+async function clearRecordsConfirm() {
+  const count = allRecords.length;
+  const ok = confirm(`Cancellare tutti i ${count} record della collezione dal DB locale?\n\nLe copertine e i BPM già scaricati restano. Dovrai reimportare il CSV per ripopolare la collezione.`);
+  if (!ok) return;
+  try {
+    await clearRecords();
+    allRecords = [];
+    const msg = document.getElementById('clearRecordsMsg');
+    if (msg) {
+      msg.textContent = 'DB collezione svuotato. Ricarico la pagina...';
+      msg.style.color = 'var(--accent-3)';
+    }
+    setTimeout(() => location.reload(), 800);
+  } catch (e) {
+    __reportErr('clearRecordsConfirm', e);
+    const msg = document.getElementById('clearRecordsMsg');
+    if (msg) {
+      msg.textContent = 'Errore durante lo svuotamento. Vedi console.';
+      msg.style.color = 'var(--accent)';
+    }
+  }
+}
+function closeSettings() { document.getElementById('settingsModal').classList.remove('show'); }
+function saveToken() {
+  const v = document.getElementById('tokenInput').value.trim();
+  if (v) {
+    localStorage.setItem('discogs_token', v);
+    DISCOGS_TOKEN = v;
+    closeSettings();
+    if (allRecords.length) render();
+  }
+}
+function clearToken() {
+  localStorage.removeItem('discogs_token');
+  DISCOGS_TOKEN = '';
+  document.getElementById('tokenInput').value = '';
+}
+document.getElementById('settingsModal').addEventListener('click', e => {
+  if (e.target.id === 'settingsModal') closeSettings();
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeModal(); closeSettings(); }
+});
+
+function resizeImage(file, maxSide) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        let { width, height } = img;
+        if (width > maxSide || height > maxSide) {
+          if (width > height) {
+            height = Math.round(height * maxSide / width);
+            width = maxSide;
+          } else {
+            width = Math.round(width * maxSide / height);
+            height = maxSide;
+          }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+        // JPEG qualità 0.85 per bilanciare qualità/dimensione
+        resolve(canvas.toDataURL('image/jpeg', 0.85));
+      };
+      img.onerror = () => reject(new Error('Immagine non valida'));
+      img.src = e.target.result;
+    };
+    reader.onerror = () => reject(new Error('Errore lettura file'));
+    reader.readAsDataURL(file);
+  });
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+/* ============================================================
+   BOOT
+   ============================================================ */
+
+// --- DEBUG OVERLAY (utile soprattutto su iOS dove non c'è console visibile) ---
+function __ensureErrBox() {
+  var box = document.getElementById('__errbox');
+  if (box) return box;
+  box = document.createElement('div');
+  box.id = '__errbox';
+  box.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99999;'
+    + 'background:#1a0000;color:#ffb3b3;font:12px/1.4 -apple-system,monospace;'
+    + 'padding:10px 12px;max-height:45vh;overflow:auto;'
+    + 'border-top:2px solid #d32f2f;white-space:pre-wrap;';
+  var close = document.createElement('button');
+  close.textContent = 'chiudi';
+  close.style.cssText = 'float:right;background:#d32f2f;color:#fff;border:0;'
+    + 'padding:4px 10px;border-radius:4px;font-size:12px;';
+  close.onclick = function(){ box.style.display = 'none'; };
+  box.appendChild(close);
+  document.body.appendChild(box);
+  return box;
+}
+function __reportErr(where, err) {
+  try {
+    var box = __ensureErrBox();
+    var line = document.createElement('div');
+    var msg = (err && (err.stack || err.message)) ? (err.stack || err.message) : String(err);
+    line.textContent = '[' + where + '] ' + msg;
+    line.style.borderTop = '1px solid #5a1010';
+    line.style.paddingTop = '6px';
+    line.style.marginTop = '6px';
+    box.appendChild(line);
+  } catch(_) {}
+}
+window.addEventListener('error', function(ev){
+  __reportErr('window.onerror', (ev && ev.error) ? ev.error : (ev && ev.message) || ev);
+});
+window.addEventListener('unhandledrejection', function(ev){
+  __reportErr('unhandledrejection', ev && ev.reason);
+});
+
+// openDB() viene ora invocato dal bootstrap loadFromDB() qui sotto
+
+// Auto-load dal DB IndexedDB (sostituisce il vecchio EMBEDDED_CSV)
+async function loadFromDB() {
+  try {
+    if (!db) {
+      console.warn('[boot] DB non disponibile, mostro l\'uploader iniziale');
+      return;
+    }
+    const records = await getAllRecords();
+    if (!records || records.length === 0) {
+      console.log('[boot] DB vuoto, mostro l\'uploader iniziale');
+      return;
+    }
+    // Riproduce il flusso di rendering che loadData() esegue dopo il parsing
+    try {
+      var iu = document.getElementById('initialUploader');
+      var th = document.getElementById('topHeader');
+      var cv = document.getElementById('collectionView');
+      if (iu) iu.style.display = 'none';
+      if (th) th.style.display = 'flex';
+      if (cv) cv.style.display = 'block';
+    } catch (e) { __reportErr('loadFromDB hide initial UI', e); }
+
+    // bpm viene persistito come null da putRecords; lo riazzeriamo qui in modo difensivo,
+    // i valori reali vengono ripopolati subito dopo da prepopulateBpmFromCache
+    allRecords = records.map(r => Object.assign({}, r, { bpm: null }));
+
+    try {
+      var densPref = 'normal';
+      try { densPref = localStorage.getItem('density_pref') || 'normal'; } catch(_) {}
+      var ds = document.getElementById('densitySelect');
+      if (ds) ds.value = densPref;
+      applyView(densPref);
+    } catch (e) { __reportErr('loadFromDB applyView', e); }
+
+    function __afterCacheFromDB() {
+      try { buildGenreTabs(); }    catch (e) { __reportErr('loadFromDB buildGenreTabs', e); }
+      try { buildFormatFilter(); } catch (e) { __reportErr('loadFromDB buildFormatFilter', e); }
+      try { buildSourceFilter(); } catch (e) { __reportErr('loadFromDB buildSourceFilter', e); }
+      try { buildStats(); }        catch (e) { __reportErr('loadFromDB buildStats', e); }
+      try { render(); }            catch (e) { __reportErr('loadFromDB render', e); }
+      try { updateSubtitle(); }    catch (e) { __reportErr('loadFromDB updateSubtitle', e); }
+      try { setTimeout(function(){ try { backgroundPrecache(); } catch(_){} }, 1500); } catch(_) {}
+    }
+
+    try {
+      var p = prepopulateBpmFromCache();
+      if (p && typeof p.then === 'function') {
+        p.then(__afterCacheFromDB, function(e){ __reportErr('loadFromDB prepopulateBpm(reject)', e); __afterCacheFromDB(); });
+      } else {
+        __afterCacheFromDB();
+      }
+    } catch (e) {
+      __reportErr('loadFromDB prepopulateBpm(throw)', e);
+      __afterCacheFromDB();
+    }
+  } catch (e) {
+    __reportErr('loadFromDB(top)', e);
+  }
+}
+
+// Avviso se la pagina è aperta come file:// — IndexedDB non persiste tra sessioni
+// (Chrome/Edge trattano ogni file:// come origine isolata)
+if (location.protocol === 'file:') {
+  try {
+    var __warn = document.createElement('div');
+    __warn.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:9999;background:#c0392b;color:#fff;padding:14px 20px;font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.45;box-shadow:0 2px 8px rgba(0,0,0,0.25);';
+    __warn.innerHTML = '<strong>⚠ Pagina aperta come file:// — i dati NON verranno salvati tra una sessione e l\'altra.</strong><br>Per la persistenza apri la pagina da un web server locale: avvia <code style="background:rgba(0,0,0,0.25);padding:2px 6px;border-radius:3px;">start-server.bat</code> nella cartella del progetto e poi vai su <code style="background:rgba(0,0,0,0.25);padding:2px 6px;border-radius:3px;">http://localhost:8000/...</code> <button onclick="this.parentNode.remove()" style="float:right;background:rgba(255,255,255,0.2);color:#fff;border:1px solid rgba(255,255,255,0.4);padding:4px 10px;border-radius:3px;cursor:pointer;font-size:13px;">Chiudi</button>';
+    document.body.insertBefore(__warn, document.body.firstChild);
+  } catch (e) { __reportErr('file:// banner', e); }
+}
+
+// Aspetto che openDB() abbia risolto, poi tento il caricamento dal DB
+try {
+  openDB().then(loadFromDB).catch(function(e){ __reportErr('openDB->loadFromDB', e); });
+} catch (e) { __reportErr('openDB(throw at boot)', e); }
+// Se non c'è un token salvato, mostro un suggerimento iniziale
+if (!DISCOGS_TOKEN) {
+  // viene mostrato comunque al primo upload se manca
+}
+</script>
+</body>
+</html>
